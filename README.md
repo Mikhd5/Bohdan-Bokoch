@@ -7,7 +7,7 @@
 - `index.html` — структура та контент сторінки.
 - `styles.css` — повний дизайн, адаптивність, стани й анімації.
 - `app.js` — мобільне меню, форма бронювання, підготовка повідомлення для WhatsApp.
-- `images/` — усі фотографії сайту у WebP (повна та 1280 px версії).
+- `*.webp` — 14 фотографій у WebP (повна та 1280 px версії), зберігаються в корені репозиторію.
 - `favicon.svg` — іконка сайту.
 - `robots.txt`, `sitemap.xml`, `vercel.json` — базові налаштування індексації та Vercel.
 
@@ -25,7 +25,7 @@ favicon.svg
 robots.txt
 sitemap.xml
 vercel.json
-images/
+кореневі файли зображень/
 ```
 
 У папці `images/` мають бути всі 14 WebP-файлів. Без цієї папки фотографії не відображатимуться.
@@ -48,8 +48,8 @@ images/
 
 - `/styles.css`
 - `/app.js`
-- `/images/01-hero.webp`
-- `/images/03-interior.webp`
-- `/images/05-parcels.webp`
+- `/01-hero.webp`
+- `/03-interior.webp`
+- `/05-parcels.webp`
 
 Вони мають відкриватися без помилки 404.
