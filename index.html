@@ -17,8 +17,9 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./01-hero-1280.webp" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="./01-hero.webp" imagesrcset="./01-hero-1280.webp 1280w, ./01-hero.webp 3200w" imagesizes="(max-width: 760px) 100vw, 60vw" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -58,9 +59,9 @@
             <a class="button button-ghost" href="#routes">Переглянути маршрути <span class="button-arrow">↓</span></a>
           </div>
           <div class="hero-benefits" aria-label="Переваги поїздки">
-            <div class="hero-benefit"><span class="benefit-icon">⌁</span><span>Комфортний<br>салон</span></div>
-            <div class="hero-benefit"><span class="benefit-icon">◇</span><span>Безпека<br>в дорозі</span></div>
-            <div class="hero-benefit"><span class="benefit-icon">▣</span><span>Доставка<br>посилок</span></div>
+            <div class="hero-benefit"><span class="benefit-icon" aria-hidden="true">💺</span><span>Комфортний<br>салон</span></div>
+            <div class="hero-benefit"><span class="benefit-icon" aria-hidden="true">🛡️</span><span>Безпека<br>в дорозі</span></div>
+            <div class="hero-benefit"><span class="benefit-icon" aria-hidden="true">📦</span><span>Доставка<br>посилок</span></div>
           </div>
           <div class="hero-footnote"><span>UKRAINE</span><i></i><span>CENTRAL EUROPE</span><i></i><span>WESTERN EUROPE</span></div>
         </div>
@@ -70,7 +71,7 @@
           <div class="hero-visual-ring hero-visual-ring-b"></div>
           <picture class="hero-picture">
             <source type="image/webp" srcset="./01-hero-1280.webp 1280w, ./01-hero.webp 3200w" sizes="(max-width: 760px) 100vw, 60vw">
-            <img src="./01-hero.webp" width="3200" height="1800" alt="Чорний мікроавтобус Mercedes Sprinter на європейській дорозі під час заходу сонця" fetchpriority="high" decoding="async">
+            <img src="./01-hero.webp" width="3200" height="1800" loading="eager" alt="Чорний мікроавтобус Mercedes Sprinter на європейській дорозі під час заходу сонця" fetchpriority="high" decoding="async">
           </picture>
           <div class="hero-image-fade"></div>
           <div class="hero-image-label"><span class="label-dot"></span><div><b>UKRAINE ↔ EUROPE</b><small>TRAVEL WITH COMFORT</small></div></div>
@@ -115,7 +116,7 @@
             <span class="country-bottom"><span><strong>Бельгія</strong><small>UKRAINE → BELGIUM</small></span><i>↗</i></span>
           </a>
         </div>
-        <p class="section-footnote"><span>i</span> Точні міста посадки, прибуття та проміжні зупинки погоджуються під час бронювання.</p>
+        <p class="section-footnote"><span aria-hidden="true">ℹ️</span> Точні міста посадки, прибуття та проміжні зупинки погоджуються під час бронювання.</p>
       </section>
 
       <section class="comfort-section" id="comfort">
@@ -126,17 +127,17 @@
           </picture>
           <div class="comfort-media-shade"></div>
           <div class="media-caption"><span>01 / INSIDE THE JOURNEY</span><b>КОМФОРТ У ДЕТАЛЯХ</b></div>
-          <div class="comfort-float"><span class="float-icon">✦</span><span><b>Комфорт у дорозі</b><small>Подорожуйте зручно</small></span></div>
+          <div class="comfort-float"><span class="float-icon" aria-hidden="true">✨</span><span><b>Комфорт у дорозі</b><small>Подорожуйте зручно</small></span></div>
         </div>
         <div class="comfort-copy">
           <div class="section-kicker"><span>02</span><i></i> КОМФОРТ У ДОРОЗІ</div>
           <h2>Подорожуйте<br>з <em>комфортом.</em></h2>
           <p class="comfort-lead">Тривала дорога має бути приємною. Продуманий простір, зручні місця та спокійна атмосфера допомагають зробити кожну поїздку комфортнішою.</p>
           <div class="comfort-feature-list">
-            <div class="comfort-feature"><span class="feature-number">01</span><span class="feature-symbol">⌁</span><span class="feature-copy"><b>Зручні пасажирські місця</b><small>Комфортний салон для тривалих поїздок</small></span><span class="feature-arrow">↗</span></div>
-            <div class="comfort-feature"><span class="feature-number">02</span><span class="feature-symbol">⌘</span><span class="feature-copy"><b>Wi-Fi у дорозі</b><small>Залишайтеся на зв'язку під час маршруту</small></span><span class="feature-arrow">↗</span></div>
-            <div class="comfort-feature"><span class="feature-number">03</span><span class="feature-symbol">❄</span><span class="feature-copy"><b>Клімат-контроль</b><small>Комфортна температура в салоні</small></span><span class="feature-arrow">↗</span></div>
-            <div class="comfort-feature"><span class="feature-number">04</span><span class="feature-symbol">▣</span><span class="feature-copy"><b>Простір для багажу</b><small>Місце для валіз та особистих речей</small></span><span class="feature-arrow">↗</span></div>
+            <div class="comfort-feature"><span class="feature-number">01</span><span class="feature-symbol" aria-hidden="true">💺</span><span class="feature-copy"><b>Зручні пасажирські місця</b><small>Комфортний салон для тривалих поїздок</small></span><span class="feature-arrow">↗</span></div>
+            <div class="comfort-feature"><span class="feature-number">02</span><span class="feature-symbol" aria-hidden="true">📶</span><span class="feature-copy"><b>Wi-Fi у дорозі</b><small>Залишайтеся на зв'язку під час маршруту</small></span><span class="feature-arrow">↗</span></div>
+            <div class="comfort-feature"><span class="feature-number">03</span><span class="feature-symbol" aria-hidden="true">❄️</span><span class="feature-copy"><b>Клімат-контроль</b><small>Комфортна температура в салоні</small></span><span class="feature-arrow">↗</span></div>
+            <div class="comfort-feature"><span class="feature-number">04</span><span class="feature-symbol" aria-hidden="true">🧳</span><span class="feature-copy"><b>Простір для багажу</b><small>Місце для валіз та особистих речей</small></span><span class="feature-arrow">↗</span></div>
           </div>
           <a class="inline-link" href="#booking">Запланувати поїздку <span>↗</span></a>
         </div>
@@ -182,11 +183,11 @@
         <div class="schedule-layout">
           <div class="schedule-photo"><img src="./07-city-finale.webp" width="2560" height="1440" alt="Вечірнє європейське місто на маршруті перевезень" loading="lazy" decoding="async"><span>EUROPE · ON THE WAY</span></div>
           <div class="schedule-list">
-            <article class="schedule-card"><div class="schedule-card-top"><span>ВИЇЗД З УКРАЇНИ</span><span>01</span></div><div class="schedule-main"><span class="schedule-icon">▦</span><div><h3>Вівторок</h3><p>Україна <i>→</i> країни Європи</p></div></div><div class="schedule-card-bottom"><span>REGULAR DEPARTURE</span><a href="#booking" data-schedule="Вівторок — Україна → Європа">Уточнити рейс ↗</a></div></article>
+            <article class="schedule-card"><div class="schedule-card-top"><span>ВИЇЗД З УКРАЇНИ</span><span>01</span></div><div class="schedule-main"><span class="schedule-icon" aria-hidden="true">🗓️</span><div><h3>Вівторок</h3><p>Україна <i>→</i> країни Європи</p></div></div><div class="schedule-card-bottom"><span>REGULAR DEPARTURE</span><a href="#booking" data-schedule="Вівторок — Україна → Європа">Уточнити рейс ↗</a></div></article>
             <article class="schedule-card schedule-card-purple"><div class="schedule-card-top"><span>ПОВЕРНЕННЯ З ЄВРОПИ</span><span>02</span></div><div class="schedule-main"><span class="schedule-icon">▦</span><div><h3>П'ятниця</h3><p>Європа <i>→</i> Україна</p></div></div><div class="schedule-card-bottom"><span>REGULAR DEPARTURE</span><a href="#booking" data-schedule="П'ятниця — Європа → Україна">Уточнити рейс ↗</a></div></article>
           </div>
         </div>
-        <div class="schedule-warning"><span>i</span><p>Розклад може змінюватися залежно від маршруту та завантаженості. Остаточний час, місце посадки та наявність вільних місць підтверджує перевізник.</p><a href="https://wa.me/380988502210" target="_blank" rel="noopener">Запитати у WhatsApp ↗</a></div>
+        <div class="schedule-warning"><span aria-hidden="true">ℹ️</span><p>Розклад може змінюватися залежно від маршруту та завантаженості. Остаточний час, місце посадки та наявність вільних місць підтверджує перевізник.</p><a href="https://wa.me/380988502210" target="_blank" rel="noopener">Запитати у WhatsApp ↗</a></div>
       </section>
 
       <section class="booking-section" id="booking">
@@ -197,10 +198,10 @@
             <h2>Ваша наступна<br>подорож <em>починається тут.</em></h2>
             <p>Заповніть коротку форму — ми підготуємо повідомлення з деталями поїздки та відкриємо його у WhatsApp.</p>
             <div class="booking-contact-card">
-              <span class="contact-card-icon">↗</span>
+              <span class="contact-card-icon" aria-hidden="true">📞</span>
               <span><small>ПОТРІБНА КОНСУЛЬТАЦІЯ?</small><a href="tel:+380988502210">+380 98 850 2210</a></span>
             </div>
-            <a class="booking-whatsapp" href="https://wa.me/380988502210" target="_blank" rel="noopener"><span class="wa-mark">W</span> Написати напряму у WhatsApp <b>↗</b></a>
+            <a class="booking-whatsapp" href="https://wa.me/380988502210" target="_blank" rel="noopener"><span class="wa-mark" aria-hidden="true">💬</span> Написати напряму у WhatsApp <b>↗</b></a>
           </div>
           <form class="booking-form" id="bookingForm">
             <div class="form-heading"><div><span class="form-eyebrow">LET'S PLAN YOUR TRIP</span><h3>Заявка на поїздку</h3></div><span class="form-step">01 <i>/</i> 01</span></div>
@@ -259,7 +260,7 @@
     </footer>
   </div>
 
-  <a class="floating-wa" href="https://wa.me/380988502210" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><span>W</span><small>Написати</small></a>
+  <a class="floating-wa" href="https://wa.me/380988502210" target="_blank" rel="noopener noreferrer" aria-label="Написати у WhatsApp"><span aria-hidden="true">💬</span><small>Написати</small></a>
   <script src="./app.js" defer></script>
 </body>
 </html>
