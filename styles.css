@@ -12,7 +12,7 @@
   --purple:#a855f7;
   --purple-light:#c084fc;
   --purple-deep:#6c35a2;
-  --mono:"JetBrains Mono",monospace;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sora:"Sora",Inter,system-ui,sans-serif;
   --inter:Inter,system-ui,sans-serif;
   --content:1320px;
@@ -538,4 +538,108 @@ img{display:block;max-width:100%}
   .menu-toggle span{width:16px;height:1.5px;background:#f5f5fa;transition:transform .2s}
   .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
   .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+}
+
+
+/* Emoji icon system — consistent native rendering across Windows, iOS and Android. */
+:where(.benefit-icon,.float-icon,.feature-symbol,.schedule-icon,.contact-card-icon,.wa-mark,.floating-wa span,.section-footnote span,.schedule-warning>span){
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-style:normal;
+  font-weight:400;
+  line-height:1;
+}
+.benefit-icon{font-size:18px}
+.float-icon{font-size:18px}
+.feature-symbol{font-size:18px}
+.schedule-icon{font-size:21px}
+.contact-card-icon{font-size:18px}
+.wa-mark{font-size:16px}
+.floating-wa span{font-size:23px}
+.section-footnote span,.schedule-warning>span{
+  width:20px;
+  height:20px;
+  border:0;
+  border-radius:0;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  flex:none;
+}
+.schedule-warning>span{width:20px;height:20px}
+
+/* Small, GPU-friendly motion: only opacity and transforms are animated. */
+@keyframes heroGlowBreath{
+  0%,100%{opacity:.78;transform:scale(.97)}
+  50%{opacity:1;transform:scale(1.035)}
+}
+@keyframes heroRingDrift{
+  0%{transform:rotate(-18deg) scale(1)}
+  100%{transform:rotate(-14deg) scale(1.018)}
+}
+@keyframes cardFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
+}
+.hero-visual-halo{
+  animation:heroGlowBreath 9s ease-in-out infinite;
+  transform-origin:center;
+  will-change:transform,opacity;
+}
+.hero-visual-ring-a{
+  animation:heroRingDrift 24s ease-in-out infinite alternate;
+  transform-origin:center;
+  will-change:transform;
+}
+.comfort-float{
+  animation:cardFloat 7s ease-in-out infinite;
+  will-change:transform;
+}
+.has-js .reveal{
+  opacity:0;
+  transform:translate3d(0,14px,0);
+  transition:
+    opacity .56s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms),
+    transform .56s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms);
+}
+.has-js .reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+.button:active,.nav-cta:active,.floating-wa:active{
+  transform:scale(.985);
+}
+
+/* Hover-only effects stay off touch devices; keep image motion restrained. */
+@media(hover:hover) and (pointer:fine){
+  .country-card:hover img{transform:scale(1.045)}
+  .comfort-section:hover .comfort-media picture img{transform:scale(1.015)}
+  .parcel-image-wrap:hover img{transform:scale(1.02)}
+  .road-banner:hover picture img{transform:scale(1.012)}
+  .button:hover{transform:translateY(-2px)}
+}
+@media(hover:none){
+  .country-card:hover{transform:none;box-shadow:none}
+  .country-card:hover img,.comfort-section:hover .comfort-media picture img,
+  .parcel-image-wrap:hover img,.road-banner:hover picture img{transform:none}
+  .floating-wa:hover{transform:none}
+  .floating-wa small{display:none}
+}
+
+/* Defer off-screen section rendering where supported by the browser. */
+@supports(content-visibility:auto){
+  .routes-section,.comfort-section,.parcel-section,.road-banner,
+  .schedule-section,.booking-section,.faq-section,.final-cta{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 720px;
+  }
+}
+
+/* Keep motion subtle on compact devices and fully respect accessibility preferences. */
+@media(max-width:760px){
+  .hero-visual-halo,.hero-visual-ring-a,.comfort-float{animation:none;will-change:auto}
+  .has-js .reveal,.has-js .reveal.is-visible{transition-duration:.42s}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual-halo,.hero-visual-ring-a,.comfort-float{animation:none!important;will-change:auto}
+  .has-js .reveal,.has-js .reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important}
 }
