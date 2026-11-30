@@ -1,6 +1,8 @@
 (() => {
   'use strict';
-  document.documentElement.classList.add('has-js');
+
+  const root = document.documentElement;
+  root.classList.add('has-js');
 
   const header = document.getElementById('topbar');
   const menuToggle = document.getElementById('menuToggle');
@@ -12,13 +14,21 @@
   const dateInput = document.getElementById('travelDate');
   const formResult = document.getElementById('formResult');
 
+  // Keep the fixed header responsive without doing layout work on every scroll event.
   const updateHeader = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
   };
+  let headerFrame = 0;
   updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (headerFrame) return;
+    headerFrame = window.requestAnimationFrame(() => {
+      updateHeader();
+      headerFrame = 0;
+    });
+  }, { passive: true });
 
+  // Accessible mobile/tablet menu.
   const setMenuOpen = (isOpen) => {
     if (!menuToggle || !navLinks) return;
     navLinks.classList.toggle('is-open', isOpen);
@@ -27,8 +37,7 @@
   };
 
   menuToggle?.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    setMenuOpen(!isOpen);
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
 
   navLinks?.querySelectorAll('a').forEach((link) => {
@@ -47,6 +56,12 @@
     }
   });
 
+  // Close the compact menu when returning to the full desktop navigation.
+  const desktopQuery = window.matchMedia('(min-width: 901px)');
+  desktopQuery.addEventListener?.('change', (event) => {
+    if (event.matches) setMenuOpen(false);
+  });
+
   const localDateValue = (date) => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -55,6 +70,7 @@
   };
   if (dateInput) dateInput.min = localDateValue(new Date());
 
+  // Fill relevant form fields from route, parcel and schedule cards.
   document.querySelectorAll('[data-country]').forEach((card) => {
     card.addEventListener('click', () => {
       if (directionSelect) directionSelect.value = card.dataset.country || '';
@@ -71,7 +87,9 @@
     link.addEventListener('click', () => {
       if (!messageField) return;
       const schedule = link.dataset.schedule || '';
-      messageField.value = [schedule, messageField.value].filter(Boolean).join('\n');
+      if (schedule && !messageField.value.includes(schedule)) {
+        messageField.value = [schedule, messageField.value].filter(Boolean).join('\n');
+      }
     });
   });
 
@@ -108,42 +126,51 @@
     if (formResult) {
       formResult.hidden = false;
       formResult.replaceChildren();
-      const text = document.createElement('span');
-      text.textContent = 'Заявка підготовлена. Якщо WhatsApp не відкрився, скористайтеся посиланням: ';
+
+      const statusText = document.createElement('span');
+      statusText.textContent = 'Заявка підготовлена. Якщо WhatsApp не відкрився, скористайтеся посиланням: ';
+
       const link = document.createElement('a');
       link.href = whatsappUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'відкрити WhatsApp ↗';
-      formResult.append(text, link);
+
+      formResult.append(statusText, link);
     }
 
+    // Open directly in the submit gesture to avoid browser popup blocking.
     const whatsappWindow = window.open(whatsappUrl, '_blank');
     if (whatsappWindow) whatsappWindow.opener = null;
     else window.location.assign(whatsappUrl);
   });
 
-  // Content remains visible without JavaScript; reveal is only an enhancement.
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const revealItems = document.querySelectorAll('.section-heading, .country-card, .comfort-media, .comfort-copy, .parcel-copy, .parcel-image-wrap, .schedule-card, .booking-form, .faq-visual, .faq-list');
-    revealItems.forEach((item) => item.classList.add('reveal'));
+  // Progressive reveal: no long timers, and content remains visible when motion is reduced.
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection?.saveData === true;
+  const revealItems = document.querySelectorAll(
+    '.section-heading, .country-card, .comfort-media, .comfort-copy, ' +
+    '.parcel-copy, .parcel-image-wrap, .schedule-card, .booking-form, .faq-visual, .faq-list'
+  );
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion && !saveData) {
     const observer = new IntersectionObserver((entries, activeObserver) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          activeObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        activeObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-    window.addEventListener('load', () => {
-      window.setTimeout(() => {
-        revealItems.forEach((item) => {
-          if (item.getBoundingClientRect().top < window.innerHeight + 30) item.classList.add('is-visible');
-        });
-      }, 900);
-    }, { once: true });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    revealItems.forEach((item, index) => {
+      item.style.setProperty('--reveal-delay', `${(index % 4) * 55}ms`);
+      item.classList.add('reveal');
+      observer.observe(item);
+    });
   } else {
-    document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
+    revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 })();
