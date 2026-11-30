@@ -20,9 +20,34 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="./01-hero.webp" imagesrcset="./01-hero-1280.webp 1280w, ./01-hero.webp 3200w" imagesizes="(max-width: 760px) 100vw, 60vw" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261130-logo">
+  <link rel="stylesheet" href="./styles.css?v=20261130-preloader">
 </head>
-<body>
+<body class="loader-active" aria-busy="true">
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Завантаження Bohdan Bokoch — Europe Transfer">
+    <img class="loader-backdrop" src="./F34C7F97-634E-446C-92B9-8C80030685EC.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <div class="loader-shade" aria-hidden="true"></div>
+    <div class="loader-frame" aria-hidden="true"></div>
+    <div class="loader-atmosphere" aria-hidden="true"></div>
+    <div class="loader-content">
+      <div class="loader-kicker"><span class="loader-kicker-dot"></span><span>UKRAINE</span><i></i><span>EUROPE</span></div>
+      <div class="loader-logo-wrap">
+        <span class="loader-orbit" aria-hidden="true"></span>
+        <img class="loader-logo" src="./65B420E1-E7E9-4113-822B-C635665628EC.png" alt="Bohdan Bokoch — Europe Transfer" width="2172" height="724" fetchpriority="high" decoding="async">
+      </div>
+      <p class="loader-tagline">ВАША ДОРОГА ПОЧИНАЄТЬСЯ ТУТ</p>
+      <div class="loader-progress-meta">
+        <span id="loaderStatus">ПІДГОТОВКА ДО ПОДОРОЖІ</span>
+        <strong id="loaderPercent">00%</strong>
+      </div>
+      <div class="loader-progress-track" role="progressbar" aria-label="Завантаження сайту" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderProgress">
+        <span id="loaderProgressFill"></span>
+      </div>
+    </div>
+    <div class="loader-bottom-left"><span class="loader-bottom-mark"></span> BOHDAN BOKOCH <i>·</i> EST. EUROPE TRANSFER</div>
+    <div class="loader-bottom-right">ПОДОРОЖУЙТЕ З КОМФОРТОМ <span>↗</span></div>
+    <button class="loader-skip" id="loaderSkip" type="button">ПРОПУСТИТИ <span aria-hidden="true">↗</span></button>
+  </div>
+  <noscript><style>.site-loader{display:none!important}body{overflow:auto!important}</style></noscript>
   <div class="page-shell">
     <header class="topbar" id="topbar">
       <a class="brand" href="#top" aria-label="Bohdan Bokoch — на початок">
@@ -248,7 +273,7 @@
     <footer class="footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand" href="#top"><span class="brand-symbol">B<span>.</span></span><span class="brand-wordmark"><b>BOHDAN BOKOCH</b><small>EUROPE TRANSFER</small></span></a>
+          <a class="brand" href="#top" aria-label="Bohdan Bokoch — на початок"><img class="brand-logo" src="./65B420E1-E7E9-4113-822B-C635665628EC.png" alt="Bohdan Bokoch — Europe Transfer" width="2204" height="756"></a>
           <p>Комфортні міжнародні перевезення між Україною та країнами Європи.</p>
         </div>
         <div class="footer-nav-col"><span class="footer-heading">НАВІГАЦІЯ</span><a href="#routes">Маршрути</a><a href="#comfort">Комфорт</a><a href="#parcels">Посилки</a><a href="#schedule">Розклад</a></div>
@@ -260,6 +285,6 @@
   </div>
 
   <a class="floating-wa" href="https://wa.me/380988502210" target="_blank" rel="noopener noreferrer" aria-label="Написати у WhatsApp"><span aria-hidden="true">💬</span><small>Написати</small></a>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261130-loader" defer></script>
 </body>
 </html>
