@@ -206,15 +206,15 @@
           <form class="booking-form" id="bookingForm">
             <div class="form-heading"><div><span class="form-eyebrow">LET'S PLAN YOUR TRIP</span><h3>Заявка на поїздку</h3></div><span class="form-step">01 <i>/</i> 01</span></div>
             <div class="form-grid">
-              <label>Ваше ім'я<input name="name" type="text" placeholder="Як до вас звертатися?" autocomplete="name" required></label>
-              <label>Номер телефону<input name="phone" type="tel" placeholder="+380..." autocomplete="tel" required></label>
-              <label>Звідки вирушаєте<input name="from" type="text" placeholder="Місто в Україні" required></label>
-              <label>Куди прямуєте<select name="direction" id="direction" required><option value="">Оберіть країну</option><option>Чехія</option><option>Німеччина</option><option>Нідерланди</option><option>Бельгія</option></select></label>
-              <label>Тип заявки<select name="service" id="service"><option>Пасажирська поїздка</option><option>Посилка / передача</option></select></label>
-              <label>Дата поїздки<input name="date" id="travelDate" type="date"></label>
-              <label>Кількість пасажирів<select name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-              <label>Місто прибуття<input name="to" type="text" placeholder="Місто в Європі"></label>
-              <label class="form-wide">Додаткова інформація<textarea name="message" rows="3" placeholder="Багаж, деталі маршруту або побажання"></textarea></label>
+              <label class="form-field">Ваше ім'я<input name="name" type="text" placeholder="Як до вас звертатися?" autocomplete="name" autocapitalize="words" required></label>
+              <label class="form-field">Номер телефону<input name="phone" type="tel" inputmode="tel" placeholder="+380 00 000 00 00" autocomplete="tel" required></label>
+              <label class="form-field">Звідки вирушаєте<input name="from" type="text" placeholder="Наприклад, Київ" autocomplete="address-level2" required></label>
+              <label class="form-field">Куди прямуєте<select name="direction" id="direction" autocomplete="country-name" required><option value="">Оберіть країну</option><option value="Чехія">🇨🇿 Чехія</option><option value="Німеччина">🇩🇪 Німеччина</option><option value="Нідерланди">🇳🇱 Нідерланди</option><option value="Бельгія">🇧🇪 Бельгія</option></select></label>
+              <label class="form-field">Тип заявки<select name="service" id="service"><option value="Пасажирська поїздка">Пасажирська поїздка</option><option value="Посилка / передача">Посилка / передача</option></select></label>
+              <label class="form-field form-date-field">Дата поїздки<input name="date" id="travelDate" type="date" required aria-label="Оберіть дату поїздки"><span class="field-hint">Оберіть бажану дату. За потреби її можна уточнити.</span></label>
+              <label class="form-field">Кількість пасажирів<select name="passengers"><option value="1">1 пасажир</option><option value="2">2 пасажири</option><option value="3">3 пасажири</option><option value="4">4 пасажири</option><option value="5+">5 або більше</option></select></label>
+              <label class="form-field">Місто прибуття<input name="to" type="text" placeholder="Наприклад, Прага" autocomplete="off"></label>
+              <label class="form-field form-wide">Додаткова інформація<textarea name="message" rows="4" placeholder="Багаж, деталі маршруту або побажання"></textarea></label>
             </div>
             <div class="form-bottom"><p>Заявка не є підтвердженням бронювання. Перевізник уточнить деталі особисто.</p><button type="submit" class="button button-primary">Продовжити у WhatsApp <span class="button-arrow">↗</span></button></div>
             <div class="form-result" id="formResult" role="status" hidden></div>
