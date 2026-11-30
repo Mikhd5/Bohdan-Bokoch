@@ -867,3 +867,72 @@ img{display:block;max-width:100%}
 .brand-logo{display:block;width:220px;height:auto;max-height:72px;object-fit:contain;object-position:left center;}
 @media(max-width:760px){.brand{width:190px}.brand-logo{width:190px;max-height:62px}}
 @media(max-width:380px){.brand{width:170px}.brand-logo{width:170px}}
+
+
+/* Cinematic intro loader — Bohdan Bokoch */
+body.loader-active{overflow:hidden!important;height:100%;touch-action:none}
+.site-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#05040b;color:#f8f6ff;opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:transform .95s cubic-bezier(.78,0,.18,1),opacity .65s ease,visibility 0s linear .95s}
+.site-loader.is-exiting{transform:translate3d(0,-102%,0);opacity:0;visibility:hidden;pointer-events:none}
+.loader-backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 50%;filter:brightness(.76) saturate(.92);transform:scale(1.045);animation:loader-bg-drift 12s ease-in-out infinite alternate}
+.loader-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,rgba(5,4,15,.10) 0%,rgba(5,4,15,.32) 42%,rgba(3,2,8,.72) 100%),linear-gradient(90deg,rgba(4,3,10,.22),transparent 28%,transparent 72%,rgba(4,3,10,.28))}
+.loader-atmosphere{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(156,91,255,.13),transparent 30%);mix-blend-mode:screen;animation:loader-breathe 4.8s ease-in-out infinite}
+.loader-frame{position:absolute;inset:clamp(14px,2.3vw,34px);z-index:1;border:1px solid rgba(255,255,255,.12);border-radius:clamp(14px,2vw,26px);pointer-events:none}
+.loader-frame:before,.loader-frame:after{content:"";position:absolute;width:46px;height:46px;border-color:rgba(199,151,255,.75);border-style:solid}
+.loader-frame:before{left:-1px;top:-1px;border-width:1px 0 0 1px;border-radius:16px 0 0}
+.loader-frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;border-radius:0 0 16px}
+.loader-content{position:relative;z-index:2;width:min(540px,82vw);display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-2vh}
+.loader-kicker{display:flex;align-items:center;gap:12px;margin-bottom:28px;color:rgba(237,228,255,.72);font:500 9px var(--mono);letter-spacing:.25em;animation:loader-rise .9s .08s both}
+.loader-kicker i{width:30px;height:1px;background:linear-gradient(90deg,transparent,#bf8bff,transparent)}
+.loader-kicker-dot{width:6px;height:6px;border-radius:50%;background:#c084fc;box-shadow:0 0 0 5px rgba(168,85,247,.14),0 0 18px #b36aff}
+.loader-logo-wrap{position:relative;display:grid;place-items:center;width:100%;padding:8px 0;isolation:isolate}
+.loader-logo-wrap:before{content:"";position:absolute;left:8%;right:8%;top:50%;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,rgba(182,124,255,.25),transparent);box-shadow:0 0 22px rgba(164,98,255,.25)}
+.loader-logo-wrap:after{content:"";position:absolute;left:7%;right:7%;height:100%;top:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.10) 49%,rgba(194,145,255,.34) 50%,transparent 62%);transform:translateX(-110%);animation:loader-logo-scan 2.8s .7s ease-in-out infinite}
+.loader-logo{display:block;width:min(100%,490px);height:auto;object-fit:contain;filter:drop-shadow(0 0 22px rgba(171,102,255,.28)) drop-shadow(0 12px 34px rgba(0,0,0,.32));animation:loader-logo-arrive 1.25s cubic-bezier(.16,1,.3,1) both}
+.loader-orbit{position:absolute;left:50%;top:50%;width:min(74vw,430px);height:min(74vw,430px);border:1px solid rgba(198,153,255,.10);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-2}
+.loader-orbit:before{content:"";position:absolute;inset:13%;border:1px dashed rgba(197,151,255,.15);border-radius:50%;animation:loader-orbit-spin 36s linear infinite}
+.loader-orbit:after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;border-radius:50%;background:#d9b8ff;box-shadow:0 0 13px 3px rgba(174,109,255,.85);transform:translateX(-50%);transform-origin:50% calc(min(37vw,215px) + 3px);animation:loader-orbit-spin 8s linear infinite}
+.loader-tagline{margin:21px 0 44px;color:rgba(232,222,248,.60);font:500 9px var(--mono);letter-spacing:.28em;animation:loader-rise .9s .24s both}
+.loader-progress-meta{width:min(330px,72vw);display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;font:500 8px var(--mono);letter-spacing:.16em;color:rgba(230,221,244,.60)}
+.loader-progress-meta strong{font-size:11px;color:#f3eaff;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.loader-progress-track{position:relative;width:min(330px,72vw);height:2px;overflow:hidden;background:rgba(255,255,255,.13);box-shadow:0 0 18px rgba(168,85,247,.12)}
+.loader-progress-track>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#7535bb,#c084fc 72%,#f0d9ff);box-shadow:0 0 12px 1px rgba(190,126,255,.75);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.loader-progress-track:after{content:"";position:absolute;top:0;bottom:0;width:45px;left:-50px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:loader-bar-glint 2.2s ease-in-out infinite}
+.loader-bottom-left,.loader-bottom-right{position:absolute;z-index:2;bottom:clamp(25px,4vw,48px);color:rgba(232,222,248,.48);font:500 8px var(--mono);letter-spacing:.15em}
+.loader-bottom-left{left:clamp(30px,5vw,72px);display:flex;align-items:center;gap:9px}
+.loader-bottom-left i{font-style:normal;color:#bc89f2}
+.loader-bottom-mark{width:6px;height:6px;border-radius:50%;background:#aa70f4;box-shadow:0 0 10px #a855f7}
+.loader-bottom-right{right:clamp(30px,5vw,72px)}
+.loader-bottom-right span{color:#c084fc;margin-left:8px}
+.loader-skip{position:absolute;z-index:3;right:clamp(26px,4vw,58px);top:clamp(26px,4vw,58px);display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid rgba(255,255,255,.17);border-radius:999px;background:rgba(10,8,18,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(248,244,255,.75);font:500 8px var(--mono);letter-spacing:.16em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.loader-skip:hover{border-color:rgba(196,145,255,.65);background:rgba(168,85,247,.12);color:#fff}
+.loader-skip span{color:#c084fc;font-size:14px}
+@keyframes loader-rise{from{opacity:0;transform:translate3d(0,16px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes loader-logo-arrive{from{opacity:0;transform:translate3d(0,18px,0) scale(.96);filter:blur(9px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0) drop-shadow(0 0 22px rgba(171,102,255,.28))}}
+@keyframes loader-logo-scan{0%,18%{transform:translateX(-110%);opacity:0}34%{opacity:1}64%,100%{transform:translateX(110%);opacity:0}}
+@keyframes loader-bg-drift{from{transform:scale(1.045) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(0,-.6%,0)}}
+@keyframes loader-breathe{0%,100%{opacity:.4;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes loader-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes loader-bar-glint{0%,35%{left:-50px}85%,100%{left:calc(100% + 50px)}}
+@media(max-width:700px){
+  .loader-backdrop{object-position:center 50%;filter:brightness(.70) saturate(.9)}
+  .loader-content{width:84vw;margin-top:-1vh}
+  .loader-kicker{font-size:8px;gap:9px;margin-bottom:22px;letter-spacing:.20em}
+  .loader-kicker i{width:20px}
+  .loader-logo{width:100%}
+  .loader-orbit{width:82vw;height:82vw}
+  .loader-tagline{font-size:8px;margin:18px 0 38px;letter-spacing:.18em}
+  .loader-bottom-left{left:24px;bottom:24px;font-size:7px;letter-spacing:.09em}
+  .loader-bottom-right{display:none}
+  .loader-skip{right:24px;top:24px;font-size:7px;padding:9px 11px}
+  .loader-frame{inset:10px;border-radius:15px}
+}
+@media(max-width:390px){
+  .loader-content{width:86vw}
+  .loader-tagline{font-size:7px;letter-spacing:.14em}
+  .loader-bottom-left{font-size:6px;gap:6px;left:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .loader-backdrop,.loader-atmosphere,.loader-orbit:before,.loader-orbit:after,.loader-logo-wrap:after,.loader-progress-track:after{animation:none!important}
+  .loader-logo,.loader-kicker,.loader-tagline{animation:none!important}
+  .site-loader{transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+}
