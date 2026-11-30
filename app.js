@@ -173,4 +173,62 @@
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
+
+  // Cinematic, asset-aware page intro. It waits for the page's eager assets, not an arbitrary spinner loop.
+  const siteLoader = document.getElementById('siteLoader');
+  if (siteLoader) {
+    const progressLabel = document.getElementById('loaderPercent');
+    const progressFill = document.getElementById('loaderProgressFill');
+    const progressTrack = document.getElementById('loaderProgress');
+    const statusLabel = document.getElementById('loaderStatus');
+    const skipButton = document.getElementById('loaderSkip');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startedAt = performance.now();
+    const eagerImages = Array.from(document.images).filter((image) => image.loading !== 'lazy');
+    const totalImages = Math.max(1, eagerImages.length);
+    let isClosing = false;
+
+    const paintProgress = () => {
+      const readyImages = eagerImages.filter((image) => image.complete).length;
+      const value = Math.min(96, Math.round((readyImages / totalImages) * 96));
+      if (progressLabel) progressLabel.textContent = String(value).padStart(2, '0') + '%';
+      if (progressFill) progressFill.style.width = value + '%';
+      if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(value));
+      if (statusLabel && value >= 72) statusLabel.textContent = 'ФІНАЛЬНІ ПРИГОТУВАННЯ';
+    };
+
+    eagerImages.forEach((image) => {
+      if (image.complete) return;
+      image.addEventListener('load', paintProgress, { once: true });
+      image.addEventListener('error', paintProgress, { once: true });
+    });
+    paintProgress();
+
+    const closeLoader = () => {
+      if (isClosing) return;
+      isClosing = true;
+      if (progressLabel) progressLabel.textContent = '100%';
+      if (progressFill) progressFill.style.width = '100%';
+      if (progressTrack) progressTrack.setAttribute('aria-valuenow', '100');
+      if (statusLabel) statusLabel.textContent = 'ГОТОВО ДО ПОЇЗДКИ';
+
+      const minimumTime = reduceMotion ? 350 : 1450;
+      const remaining = Math.max(0, minimumTime - (performance.now() - startedAt));
+      window.setTimeout(() => {
+        siteLoader.classList.add('is-exiting');
+        document.body.classList.remove('loader-active');
+        document.body.setAttribute('aria-busy', 'false');
+        window.setTimeout(() => siteLoader.remove(), reduceMotion ? 250 : 1050);
+      }, remaining + (reduceMotion ? 0 : 160));
+    };
+
+    skipButton?.addEventListener('click', closeLoader);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') closeLoader();
+    }, { once: true });
+    if (document.readyState === 'complete') closeLoader();
+    else window.addEventListener('load', closeLoader, { once: true });
+    window.setTimeout(closeLoader, 8500);
+  }
+
 })();
